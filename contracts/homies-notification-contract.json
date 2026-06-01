@@ -1,0 +1,31 @@
+{
+  "contract": "HOMIE notification and approval follow-up",
+  "version": "0.1.0",
+  "events": [
+    {
+      "event_type": "statcan_update.article_ready",
+      "severity": "success",
+      "required_fields": ["user_id", "organization_id", "article_url", "summary", "approvals_requested"]
+    },
+    {
+      "event_type": "statcan_update.blocked",
+      "severity": "warning",
+      "required_fields": ["user_id", "organization_id", "failure_reason", "retry_at"]
+    }
+  ],
+  "approval_options": [
+    {
+      "approval_key": "send_to_database",
+      "label": "Send this to my database",
+      "requires_preview": true,
+      "default": false
+    },
+    {
+      "approval_key": "create_social_content",
+      "label": "Create social posts from this",
+      "requires_preview": true,
+      "default": false
+    }
+  ],
+  "default_message": "Your StatCan update is ready: {{article_url}}\n\nWant me to send this to your database or turn it into social posts?"
+}

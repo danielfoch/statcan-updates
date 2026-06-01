@@ -1,0 +1,41 @@
+{
+  "contract": "list.house article publish request",
+  "version": "0.1.0",
+  "method": "POST",
+  "path": "/api/articles",
+  "auth": "server-side HOMIE integration token; never expose to agents or browser",
+  "idempotency_header": "Idempotency-Key",
+  "request": {
+    "site_id": "string",
+    "user_id": "string",
+    "organization_id": "string",
+    "status": "draft|publish",
+    "slug": "string",
+    "title": "string",
+    "excerpt": "string",
+    "body_markdown": "string",
+    "source_links": ["string"],
+    "tags": ["StatCan", "Canadian real estate", "macro"],
+    "visuals": [
+      {
+        "visual_id": "string",
+        "title": "string",
+        "type": "line|bar|table|map",
+        "spec_format": "vega-lite|plotly|html-table",
+        "spec": {},
+        "data": [],
+        "source_url": "string"
+      }
+    ],
+    "metadata": {
+      "statcan_release_ids": ["string"],
+      "retrieved_at": "ISO-8601 string",
+      "job_id": "string"
+    }
+  },
+  "response": {
+    "article_id": "string",
+    "article_url": "string",
+    "status": "draft|published"
+  }
+}

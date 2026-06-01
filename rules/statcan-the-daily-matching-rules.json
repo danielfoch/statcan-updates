@@ -1,0 +1,20 @@
+{
+  "source": "Statistics Canada The Daily",
+  "match_fields": ["title", "summary", "subjects", "body"],
+  "minimum_score": 2,
+  "rules": [
+    { "topic": "gdp", "score": 5, "patterns": ["gross domestic product", "\bGDP\b", "real GDP"] },
+    { "topic": "labour_force_survey", "score": 5, "patterns": ["Labour Force Survey", "employment", "unemployment", "wages", "hours worked"] },
+    { "topic": "cpi_inflation", "score": 5, "patterns": ["Consumer Price Index", "\bCPI\b", "inflation", "shelter costs", "mortgage interest cost"] },
+    { "topic": "housing_starts", "score": 5, "patterns": ["housing starts", "new residential construction"] },
+    { "topic": "building_permits", "score": 4, "patterns": ["building permits", "residential permits", "construction intentions"] },
+    { "topic": "rents", "score": 4, "patterns": ["rent", "rental", "tenant", "landlord"] },
+    { "topic": "population", "score": 3, "patterns": ["population", "immigration", "migration", "non-permanent residents", "interprovincial"] },
+    { "topic": "household_finance", "score": 3, "patterns": ["household debt", "credit", "mortgage debt", "income", "wealth", "savings rate"] }
+  ],
+  "exclude_patterns": [
+    "sports",
+    "agriculture only",
+    "culture and leisure only"
+  ]
+}

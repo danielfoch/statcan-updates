@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "statcan-updates config",
+  "type": "object",
+  "required": ["user_id", "organization_id", "list_house_site_id"],
+  "properties": {
+    "user_id": { "type": "string", "minLength": 1 },
+    "organization_id": { "type": "string", "minLength": 1 },
+    "list_house_site_id": { "type": "string", "minLength": 1 },
+    "timezone": { "type": "string", "default": "America/Toronto" },
+    "schedule_cron": { "type": "string", "default": "30 7 * * MON" },
+    "lookback_days": { "type": "integer", "minimum": 1, "maximum": 31, "default": 8 },
+    "publish_mode": { "type": "string", "enum": ["draft", "publish"], "default": "draft" },
+    "topics": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["gdp", "labour", "cpi", "inflation", "housing_starts", "building_permits", "rents", "population", "household_debt"]
+    },
+    "notify_on_no_match": { "type": "boolean", "default": false },
+    "brand_voice_ref": { "type": "string", "description": "Optional design.md or HOMIE brand memory reference" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+{
+  "release_id": "2026-05-31-gdp",
+  "title": "Gross domestic product by industry, March 2026",
+  "summary": "Real GDP edged higher in March, with construction and real estate activity contributing to growth.",
+  "subjects": ["Economic accounts", "Gross domestic product"],
+  "body": "Gross domestic product increased. Residential construction and real estate rental and leasing were notable contributors.",
+  "expected_match": true,
+  "expected_topics": ["gdp"]
+}
